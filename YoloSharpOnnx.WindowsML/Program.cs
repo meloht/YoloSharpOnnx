@@ -9,9 +9,9 @@ namespace YoloSharpOnnx.WindowsML
 {
     internal class Program
     {
-        static int _deviceId = 1;
-        static string modelPath = @"C:\code\model\best.onnx";
-        static string dir = @"C:\code\model\TestImages_300";
+
+        static string modelPath = @"D:\code\model\best.onnx";
+        static string dir = @"D:\code\model\TestImages";
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
@@ -59,7 +59,7 @@ namespace YoloSharpOnnx.WindowsML
 
                 if (providers != null)
                 {
-                    Console.WriteLine("\nAvailable Execution Providers:");
+                    Console.WriteLine("Available Execution Providers:");
                     foreach (var provider in providers)
                     {
                         Console.WriteLine($"EP: {provider.Name}");
@@ -77,11 +77,6 @@ namespace YoloSharpOnnx.WindowsML
                         }
                     }
                 }
-
-                // 4. 创建 ONNX Runtime SessionOptions
-
-
-                // 6. 加载 ONNX 模型
 
 
                 TestInferPerf(options);
