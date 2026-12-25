@@ -16,7 +16,7 @@
 
 # Features
  - **YOLO Task**  [Detect](https://docs.ultralytics.com/tasks/detect), [Classify](https://docs.ultralytics.com/tasks/classify), [Segment](https://docs.ultralytics.com/tasks/segment), [Pose](https://docs.ultralytics.com/tasks/pose), [OBB](https://docs.ultralytics.com/tasks/obb)
- - **Execution Provider** CPU, CUDA / TensorRT, OpenVINO, CoreML, DirectML
+ - **Execution Provider** CPU, CUDA / TensorRT, OpenVINO, CoreML, DirectML / Windows ML
  - **Batch processing images** Preprocess and Inference are executed asynchronously  with Producer/Consumer pattern
  - **High Performance Inference** Memory reuse, GPU Inference with I/O Binding
  - **Image Processing** [OpenCvSharp5](https://github.com/shimat/opencvsharp)
@@ -77,6 +77,24 @@ dotnet add package Microsoft.ML.OnnxRuntime
 
 ``` csharp
 using YoloSharp yolo = new YoloSharp(new ExecutionProviderCPU("yolo11n.onnx"));
+```
+
+#### Windows ML Inference
+```shell
+dotnet add package YoloSharpOnnx
+dotnet add package OpenCvSharp5.runtime.win
+dotnet add package Microsoft.Windows.AI.MachineLearning
+```
+
+```csharp
+using var options = new SessionOptions();
+options.SetEpSelectionPolicy(ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+
+var catalog = ExecutionProviderCatalog.GetDefault();
+await catalog.EnsureAndRegisterCertifiedAsync();
+
+var provider = new ExecutionProviderWindowsML(modelPath, options);
+using YoloSharp yolo = new YoloSharp(provider);
 ```
 
 #### CoreML Inference

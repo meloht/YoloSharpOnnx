@@ -10,6 +10,7 @@ namespace YoloSharpOnnx.ConsoleGPU
         static int _deviceId = 0;
         static void Main(string[] args)
         {
+            Console.WriteLine(Environment.GetEnvironmentVariable("PATH"));
             Console.WriteLine("Hello, World!");
             //TestBatchInferTensorRT();
             //TestInferPerf();
