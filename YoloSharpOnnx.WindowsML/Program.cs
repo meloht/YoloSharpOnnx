@@ -10,14 +10,25 @@ namespace YoloSharpOnnx.WindowsML
     internal class Program
     {
         static int _deviceId = 1;
-        static string modelPath = @"D:\code\model\best.onnx";
-        static string dir = @"D:\code\model\TestImages";
+        static string modelPath = @"C:\code\model\best.onnx";
+        static string dir = @"C:\code\model\TestImages_300";
         static void Main(string[] args)
         {
             Console.WriteLine("Hello, World!");
             var task = Task.Run(async () => await RunTestAsync());
             Task.WaitAll(task);
+          
+            foreach (ProcessModule module in Process.GetCurrentProcess().Modules)
+            {
+                if (module.ModuleName.Contains("onnxruntime",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine(module.FileName);
+                    Console.WriteLine(module.FileVersionInfo.FileVersion);
+                }
+            }
             Console.WriteLine("end!");
+            Console.ReadKey();
         }
 
         private static async Task RunTestAsync()
@@ -26,6 +37,13 @@ namespace YoloSharpOnnx.WindowsML
 
             try
             {
+                using var options = new SessionOptions();
+
+                // 5. 自动选择 EP
+                options.SetEpSelectionPolicy(
+                    ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+                options.EnableProfiling = true;
+                options.ProfileOutputPathPrefix = "yolo_profile";
                 // 1. 初始化 Windows ML
                 var catalog = ExecutionProviderCatalog.GetDefault();
 
@@ -66,7 +84,7 @@ namespace YoloSharpOnnx.WindowsML
                 // 6. 加载 ONNX 模型
 
 
-                TestInferPerf();
+                TestInferPerf(options);
 
                 Console.WriteLine("Windows ML initialized successfully.");
             }
@@ -75,18 +93,14 @@ namespace YoloSharpOnnx.WindowsML
                 Console.WriteLine($"Error: {ex}");
             }
 
-            Console.ReadKey();
+            
         }
 
 
 
-        private static void TestInferPerf()
+        private static void TestInferPerf(SessionOptions options)
         {
-            using var options = new SessionOptions();
-
-            // 5. 自动选择 EP
-            options.SetEpSelectionPolicy(
-                ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+           
             var dd = new ExecutionProviderWindowsML(modelPath, options);
 
             DirectoryInfo directory = new DirectoryInfo(dir);
