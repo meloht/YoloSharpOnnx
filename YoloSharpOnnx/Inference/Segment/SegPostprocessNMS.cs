@@ -46,7 +46,7 @@ namespace YoloSharpOnnx.Inference.Segment
             var output0 = outputValue0.GetTensorDataAsSpan<float>();
             var output1 = outputValue1.GetTensorDataAsSpan<float>();
 
-            int[] indices = _nmsDecode.Decode(output0, preResult, boxes, scores, classIds, ids);
+            var indices = _nmsDecode.Decode(output0, preResult, boxes, scores, classIds, ids);
 
             List<SegResult> results = new List<SegResult>();
             using DisposableList<Mat> coeffMatList = new DisposableList<Mat>();

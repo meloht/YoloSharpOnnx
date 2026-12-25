@@ -44,7 +44,7 @@ namespace YoloSharpOnnx.Inference.Pose
 
             var ortSpan = outputValue.GetTensorDataAsSpan<float>();//[1,56,8400]
 
-            int[] indices = _nmsDecode.Decode(ortSpan, preResult, boxes, scores, classIds, ids);
+            var indices = _nmsDecode.Decode(ortSpan, preResult, boxes, scores, classIds, ids);
 
             List<PoseResult> results = new List<PoseResult>();
             // 绘制检测结果

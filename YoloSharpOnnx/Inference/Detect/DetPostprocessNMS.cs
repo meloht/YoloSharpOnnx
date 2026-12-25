@@ -37,7 +37,7 @@ namespace YoloSharpOnnx.Inference.Detect
 
             var ortSpan = outputValue.GetTensorDataAsSpan<float>();//[1,84,8400]
 
-            int[] indices = _nmsDecode.Decode(ortSpan, preResult, boxes, scores, classIds);
+            var indices = _nmsDecode.Decode(ortSpan, preResult, boxes, scores, classIds);
 
             List<DetectionResult> results = new List<DetectionResult>();
             // 绘制检测结果
