@@ -94,8 +94,7 @@ namespace YoloSharpOnnx.Inference.OutputDecode
 
         private static int FloatRound(float val)
         {
-            int a = (int)MathF.Round(val);
-            return a;
+            return (int)MathF.Round(val);
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
