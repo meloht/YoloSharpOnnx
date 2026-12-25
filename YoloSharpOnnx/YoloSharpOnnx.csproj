@@ -13,10 +13,10 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<Description>YoloSharpOnnx is a high performance, memory reuse, cross-platform, production-ready C# YOLO inference library base on OpenCV and ONNX Runtime.</Description>
 		<Authors>meloht</Authors>
-		<Version>3.4.0</Version>
+		<Version>3.5.0</Version>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<Copyright>Copyright © meloht</Copyright>
-		<PackageReleaseNotes>YoloSharpOnnx 3.4.0 Upgrade from OpenCvSharp4 to OpenCvSharp5, Microsoft.ML.OnnxRuntime.Managed 1.29.0 to 1.30.0</PackageReleaseNotes>
+		<PackageReleaseNotes>YoloSharpOnnx 3.5.0 add ExecutionProviderWindowsML</PackageReleaseNotes>
 		<PackageIcon>YoloSharpOnnx.png</PackageIcon>
 	</PropertyGroup>
 

@@ -17,7 +17,7 @@ namespace YoloSharpOnnx.WindowsML
             Console.WriteLine("Hello, World!");
             var task = Task.Run(async () => await RunTestAsync());
             Task.WaitAll(task);
-          
+
             foreach (ProcessModule module in Process.GetCurrentProcess().Modules)
             {
                 if (module.ModuleName.Contains("onnxruntime",
@@ -39,9 +39,8 @@ namespace YoloSharpOnnx.WindowsML
             {
                 using var options = new SessionOptions();
 
-                // 5. 自动选择 EP
-                options.SetEpSelectionPolicy(
-                    ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+                options.SetEpSelectionPolicy(ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+
                 options.EnableProfiling = true;
                 options.ProfileOutputPathPrefix = "yolo_profile";
                 // 1. 初始化 Windows ML
@@ -88,15 +87,25 @@ namespace YoloSharpOnnx.WindowsML
                 Console.WriteLine($"Error: {ex}");
             }
 
-            
+
         }
 
+        private static async Task RunTest1Async()
+        {
+            using var options = new SessionOptions();
 
+            options.SetEpSelectionPolicy(ExecutionProviderDevicePolicy.MAX_PERFORMANCE);
+            var catalog = ExecutionProviderCatalog.GetDefault();
+            await catalog.EnsureAndRegisterCertifiedAsync();
+
+            var provider = new ExecutionProviderWindowsML(modelPath, options);
+            using YoloSharp yolo = new YoloSharp(provider);
+        }
 
         private static void TestInferPerf(SessionOptions options)
         {
-           
-            var dd = new ExecutionProviderWindowsML(modelPath, options);
+
+            var provider = new ExecutionProviderWindowsML(modelPath, options);
 
             DirectoryInfo directory = new DirectoryInfo(dir);
             var files = directory.GetFiles();
@@ -106,7 +115,7 @@ namespace YoloSharpOnnx.WindowsML
             long totalInfer = 0;
             int count = 0;
             Stopwatch stopwatch = new Stopwatch();
-            using (YoloSharp yolo = new YoloSharp(dd))
+            using (YoloSharp yolo = new YoloSharp(provider))
             {
                 foreach (var item in files)
                 {
